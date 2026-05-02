@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dashboard · Poultry Farm</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { -webkit-tap-highlight-color: transparent; }
+  .card { @apply bg-white rounded-2xl shadow-sm p-4; }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800 pb-24">
+
+  <!-- Header -->
+  <header class="bg-emerald-600 text-white p-4 sticky top-0 z-20 shadow">
+    <div class="flex items-center gap-3">
+      <button onclick="document.getElementById('drawer').classList.remove('-translate-x-full')" class="p-1">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="flex-1">
+        <p class="text-xs opacity-80">Welcome back</p>
+        <h1 class="text-lg font-semibold">Farm Dashboard</h1>
+      </div>
+      <button class="p-2 rounded-full bg-white/15">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2c0 .5-.2 1-.6 1.4L4 17h5m6 0v1a3 3 0 11-6 0v-1"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Drawer -->
+  <div id="drawer" class="fixed inset-y-0 left-0 w-72 bg-white shadow-xl z-30 -translate-x-full transition-transform">
+    <div class="p-5 bg-emerald-600 text-white">
+      <p class="text-xs opacity-80">Logged in as</p>
+      <p class="font-semibold">Farm Manager</p>
+    </div>
+    <nav class="p-2 text-sm">
+      <a href="dashboard.html"   class="flex items-center gap-3 px-3 py-3 rounded-lg bg-emerald-50 text-emerald-700 font-semibold">🏠 Dashboard</a>
+      <a href="batches.html"     class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-slate-100">📦 Batches</a>
+      <a href="daily-entry.html" class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-slate-100">📝 Daily Entry</a>
+      <a href="attendance.html"  class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-slate-100">👥 Attendance</a>
+      <a href="medicine.html"    class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-slate-100">💊 Medicine Stock</a>
+      <a href="reports.html"     class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-slate-100">📊 Reports</a>
+    </nav>
+  </div>
+  <div onclick="document.getElementById('drawer').classList.add('-translate-x-full')" class="drawer-overlay fixed inset-0 bg-black/30 z-20 hidden"></div>
+  <script>
+    (function(){const d=document.getElementById('drawer'),o=document.querySelector('.drawer-overlay');
+     new MutationObserver(()=>o.classList.toggle('hidden',d.classList.contains('-translate-x-full'))).observe(d,{attributes:true,attributeFilter:['class']});})();
+  </script>
+
+  <main class="p-4 space-y-5">
+
+    <!-- Metric cards -->
+    <section class="grid grid-cols-2 gap-3">
+      <div class="bg-white rounded-2xl shadow-sm p-4">
+        <p class="text-xs text-slate-500">Total Birds</p>
+        <p class="text-2xl font-bold text-slate-800 mt-1">12,480</p>
+        <p class="text-xs text-emerald-600 mt-1">+2.1% vs last week</p>
+      </div>
+      <div class="bg-white rounded-2xl shadow-sm p-4">
+        <p class="text-xs text-slate-500">Eggs Today</p>
+        <p class="text-2xl font-bold text-slate-800 mt-1">10,240</p>
+        <p class="text-xs text-emerald-600 mt-1">82% production</p>
+      </div>
+      <div class="bg-white rounded-2xl shadow-sm p-4">
+        <p class="text-xs text-slate-500">Mortality Today</p>
+        <p class="text-2xl font-bold text-rose-600 mt-1">14</p>
+        <p class="text-xs text-slate-400 mt-1">0.11% rate</p>
+      </div>
+      <div class="bg-white rounded-2xl shadow-sm p-4">
+        <p class="text-xs text-slate-500">Feed Consumed</p>
+        <p class="text-2xl font-bold text-slate-800 mt-1">1,420 <span class="text-sm font-medium text-slate-500">kg</span></p>
+        <p class="text-xs text-slate-400 mt-1">114 g / bird</p>
+      </div>
+      <div class="col-span-2 bg-emerald-600 text-white rounded-2xl shadow-sm p-4">
+        <p class="text-xs opacity-80">Production %</p>
+        <div class="flex items-end justify-between mt-1">
+          <p class="text-3xl font-bold">82%</p>
+          <span class="text-xs bg-white/20 px-2 py-1 rounded-full">On target</span>
+        </div>
+        <div class="mt-3 h-2 bg-white/25 rounded-full overflow-hidden">
+          <div class="h-full bg-white rounded-full" style="width:82%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chart placeholder -->
+    <section class="bg-white rounded-2xl shadow-sm p-4">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-semibold">Egg Production (7 days)</h2>
+        <button class="text-xs text-emerald-600 font-medium">View</button>
+      </div>
+      <div class="flex items-end gap-2 h-32">
+        <div class="flex-1 bg-emerald-200 rounded-t" style="height:60%"></div>
+        <div class="flex-1 bg-emerald-300 rounded-t" style="height:75%"></div>
+        <div class="flex-1 bg-emerald-400 rounded-t" style="height:65%"></div>
+        <div class="flex-1 bg-emerald-500 rounded-t" style="height:85%"></div>
+        <div class="flex-1 bg-emerald-400 rounded-t" style="height:70%"></div>
+        <div class="flex-1 bg-emerald-500 rounded-t" style="height:90%"></div>
+        <div class="flex-1 bg-emerald-600 rounded-t" style="height:82%"></div>
+      </div>
+      <div class="flex justify-between text-[10px] text-slate-400 mt-2">
+        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+      </div>
+    </section>
+
+    <!-- Recent activity -->
+    <section class="bg-white rounded-2xl shadow-sm p-4">
+      <h2 class="font-semibold mb-3">Recent Activity</h2>
+      <ul class="divide-y divide-slate-100">
+        <li class="py-3 flex items-start gap-3">
+          <span class="h-9 w-9 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-sm font-bold">E</span>
+          <div class="flex-1">
+            <p class="text-sm font-medium">Egg collection recorded</p>
+            <p class="text-xs text-slate-500">Shed 2 · 10,240 eggs</p>
+          </div>
+          <span class="text-xs text-slate-400">2h</span>
+        </li>
+        <li class="py-3 flex items-start gap-3">
+          <span class="h-9 w-9 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-sm font-bold">M</span>
+          <div class="flex-1">
+            <p class="text-sm font-medium">Mortality logged</p>
+            <p class="text-xs text-slate-500">Batch B-12 · 14 birds</p>
+          </div>
+          <span class="text-xs text-slate-400">3h</span>
+        </li>
+        <li class="py-3 flex items-start gap-3">
+          <span class="h-9 w-9 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-sm font-bold">F</span>
+          <div class="flex-1">
+            <p class="text-sm font-medium">Feed delivered</p>
+            <p class="text-xs text-slate-500">Layer mash · 500 kg</p>
+          </div>
+          <span class="text-xs text-slate-400">5h</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Bottom Nav -->
+  <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 grid grid-cols-5 text-xs z-10">
+    <a href="dashboard.html" class="py-3 flex flex-col items-center text-emerald-600">
+      <svg class="h-5 w-5 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
+      Home
+    </a>
+    <a href="batches.html" class="py-3 flex flex-col items-center text-slate-500">
+      <svg class="h-5 w-5 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+      Batches
+    </a>
+    <a href="daily-entry.html" class="py-3 flex flex-col items-center">
+      <span class="-mt-6 h-12 w-12 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-lg">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+      </span>
+    </a>
+    <a href="attendance.html" class="py-3 flex flex-col items-center text-slate-500">
+      <svg class="h-5 w-5 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-5a4 4 0 11-8 0 4 4 0 018 0zm6 0a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      Staff
+    </a>
+    <a href="reports.html" class="py-3 flex flex-col items-center text-slate-500">
+      <svg class="h-5 w-5 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-6m4 6V7m4 10v-3M5 21h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+      Reports
+    </a>
+  </nav>
+</body>
+</html>

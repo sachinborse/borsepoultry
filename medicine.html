@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Medicine Stock · Poultry Farm</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 pb-28">
+
+  <header class="bg-emerald-600 text-white p-4 sticky top-0 z-20 shadow flex items-center gap-3">
+    <button onclick="document.getElementById('drawer').classList.remove('-translate-x-full')" class="p-1">
+      <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <h1 class="text-lg font-semibold">Medicine Stock</h1>
+  </header>
+
+  <div id="drawer" class="fixed inset-y-0 left-0 w-72 bg-white shadow-xl z-30 -translate-x-full transition-transform">
+    <div class="p-5 bg-emerald-600 text-white"><p class="text-xs opacity-80">Logged in as</p><p class="font-semibold">Farm Manager</p></div>
+    <nav class="p-2 text-sm">
+      <a href="dashboard.html"   class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-slate-100">🏠 Dashboard</a>
+      <a href="batches.html"     class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-slate-100">📦 Batches</a>
+      <a href="daily-entry.html" class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-slate-100">📝 Daily Entry</a>
+      <a href="attendance.html"  class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-slate-100">👥 Attendance</a>
+      <a href="medicine.html"    class="flex items-center gap-3 px-3 py-3 rounded-lg bg-emerald-50 text-emerald-700 font-semibold">💊 Medicine Stock</a>
+      <a href="reports.html"     class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-slate-100">📊 Reports</a>
+    </nav>
+  </div>
+  <div onclick="document.getElementById('drawer').classList.add('-translate-x-full')" class="drawer-overlay fixed inset-0 bg-black/30 z-20 hidden"></div>
+  <script>(function(){const d=document.getElementById('drawer'),o=document.querySelector('.drawer-overlay');new MutationObserver(()=>o.classList.toggle('hidden',d.classList.contains('-translate-x-full'))).observe(d,{attributes:true,attributeFilter:['class']});})();</script>
+
+  <main class="p-4 space-y-5">
+
+    <section>
+      <h2 class="font-semibold mb-3">Current Stock</h2>
+      <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+        <table class="w-full text-sm">
+          <thead class="bg-slate-100 text-slate-600 text-left">
+            <tr>
+              <th class="p-3">Item</th>
+              <th class="p-3">Opening</th>
+              <th class="p-3">Used</th>
+              <th class="p-3">Balance</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr>
+              <td class="p-3 font-medium">Vitamin AD3E</td>
+              <td class="p-3">50 L</td><td class="p-3">12 L</td>
+              <td class="p-3 font-semibold text-emerald-600">38 L</td>
+            </tr>
+            <tr class="bg-rose-50">
+              <td class="p-3 font-medium">Antibiotic X</td>
+              <td class="p-3">20 kg</td><td class="p-3">17 kg</td>
+              <td class="p-3 font-semibold text-rose-600">3 kg ⚠</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium">Calcium Powder</td>
+              <td class="p-3">100 kg</td><td class="p-3">35 kg</td>
+              <td class="p-3 font-semibold text-emerald-600">65 kg</td>
+            </tr>
+            <tr class="bg-rose-50">
+              <td class="p-3 font-medium">Dewormer</td>
+              <td class="p-3">10 L</td><td class="p-3">9 L</td>
+              <td class="p-3 font-semibold text-rose-600">1 L ⚠</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium">Vaccine ND</td>
+              <td class="p-3">2,000 ds</td><td class="p-3">800 ds</td>
+              <td class="p-3 font-semibold text-emerald-600">1,200 ds</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-rose-600 mt-2">⚠ Items below reorder level are highlighted</p>
+    </section>
+
+    <section class="bg-white rounded-2xl shadow-sm p-4">
+      <h2 class="font-semibold mb-4">Add Medicine</h2>
+      <form id="medForm" class="space-y-3">
+        <div>
+          <label class="text-sm text-slate-600">Item Name</label>
+          <input type="text" placeholder="e.g. Vitamin AD3E" class="mt-1 w-full rounded-xl border border-slate-200 p-3"/>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-sm text-slate-600">Quantity</label>
+            <input type="number" min="0" step="0.1" placeholder="0" class="mt-1 w-full rounded-xl border border-slate-200 p-3"/>
+          </div>
+          <div>
+            <label class="text-sm text-slate-600">Unit</label>
+            <select class="mt-1 w-full rounded-xl border border-slate-200 p-3">
+              <option>kg</option><option>L</option><option>doses</option><option>tablets</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-sm text-slate-600">Date Received</label>
+            <input type="date" class="mt-1 w-full rounded-xl border border-slate-200 p-3"/>
+          </div>
+          <div>
+            <label class="text-sm text-slate-600">Expiry</label>
+            <input type="date" class="mt-1 w-full rounded-xl border border-slate-200 p-3"/>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <div class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 p-3">
+    <button form="medForm" type="submit" class="w-full bg-emerald-600 text-white font-semibold py-3 rounded-xl shadow active:bg-emerald-700">
+      Add to Stock
+    </button>
+  </div>
+</body>
+</html>

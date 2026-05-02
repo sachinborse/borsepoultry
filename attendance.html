@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Attendance · Poultry Farm</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 pb-28">
+
+  <header class="bg-emerald-600 text-white p-4 sticky top-0 z-20 shadow flex items-center gap-3">
+    <button onclick="document.getElementById('drawer').classList.remove('-translate-x-full')" class="p-1">
+      <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <h1 class="text-lg font-semibold">Attendance</h1>
+  </header>
+
+  <div id="drawer" class="fixed inset-y-0 left-0 w-72 bg-white shadow-xl z-30 -translate-x-full transition-transform">
+    <div class="p-5 bg-emerald-600 text-white"><p class="text-xs opacity-80">Logged in as</p><p class="font-semibold">Farm Manager</p></div>
+    <nav class="p-2 text-sm">
+      <a href="dashboard.html"   class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-slate-100">🏠 Dashboard</a>
+      <a href="batches.html"     class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-slate-100">📦 Batches</a>
+      <a href="daily-entry.html" class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-slate-100">📝 Daily Entry</a>
+      <a href="attendance.html"  class="flex items-center gap-3 px-3 py-3 rounded-lg bg-emerald-50 text-emerald-700 font-semibold">👥 Attendance</a>
+      <a href="medicine.html"    class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-slate-100">💊 Medicine Stock</a>
+      <a href="reports.html"     class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-slate-100">📊 Reports</a>
+    </nav>
+  </div>
+  <div onclick="document.getElementById('drawer').classList.add('-translate-x-full')" class="drawer-overlay fixed inset-0 bg-black/30 z-20 hidden"></div>
+  <script>(function(){const d=document.getElementById('drawer'),o=document.querySelector('.drawer-overlay');new MutationObserver(()=>o.classList.toggle('hidden',d.classList.contains('-translate-x-full'))).observe(d,{attributes:true,attributeFilter:['class']});})();</script>
+
+  <main class="p-4 space-y-4">
+
+    <section class="bg-white rounded-2xl shadow-sm p-4 flex items-center justify-between">
+      <div>
+        <p class="text-xs text-slate-500">Date</p>
+        <input type="date" class="text-base font-semibold focus:outline-none"/>
+      </div>
+      <div class="text-right">
+        <p class="text-xs text-slate-500">Present</p>
+        <p id="counter" class="text-xl font-bold text-emerald-600">0 / 6</p>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-2xl shadow-sm divide-y divide-slate-100" id="employees">
+      <!-- rows injected -->
+    </section>
+  </main>
+
+  <div class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 p-3">
+    <button class="w-full bg-emerald-600 text-white font-semibold py-3 rounded-xl shadow active:bg-emerald-700">
+      Save Attendance
+    </button>
+  </div>
+
+  <script>
+    const employees = [
+      {n:'Ravi Kumar', r:'Supervisor'},
+      {n:'Anita Sharma', r:'Worker'},
+      {n:'Mohammed Ali', r:'Worker'},
+      {n:'Priya Singh', r:'Worker'},
+      {n:'John Mathew', r:'Helper'},
+      {n:'Sunita Devi', r:'Helper'},
+    ];
+    const list = document.getElementById('employees');
+    const counter = document.getElementById('counter');
+
+    employees.forEach((e, i) => {
+      const row = document.createElement('div');
+      row.className = 'p-3 flex items-center gap-3';
+      row.innerHTML = `
+        <div class="h-10 w-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-semibold">${e.n[0]}</div>
+        <div class="flex-1">
+          <p class="font-medium">${e.n}</p>
+          <p class="text-xs text-slate-500">${e.r}</p>
+        </div>
+        <div class="grid grid-cols-2 gap-1 text-xs font-semibold" data-row="${i}">
+          <button data-v="P" class="att px-3 py-2 rounded-lg bg-emerald-600 text-white">Present</button>
+          <button data-v="A" class="att px-3 py-2 rounded-lg bg-slate-100 text-slate-600">Absent</button>
+        </div>`;
+      list.appendChild(row);
+    });
+
+    const updateCount = () => {
+      const present = document.querySelectorAll('[data-v="P"].bg-emerald-600').length;
+      counter.textContent = `${present} / ${employees.length}`;
+    };
+    updateCount();
+
+    document.querySelectorAll('.att').forEach(b => {
+      b.addEventListener('click', () => {
+        const group = b.parentElement;
+        group.querySelectorAll('.att').forEach(x => {
+          x.classList.remove('bg-emerald-600','bg-rose-500','text-white');
+          x.classList.add('bg-slate-100','text-slate-600');
+        });
+        b.classList.remove('bg-slate-100','text-slate-600');
+        if (b.dataset.v === 'P') b.classList.add('bg-emerald-600','text-white');
+        else b.classList.add('bg-rose-500','text-white');
+        updateCount();
+      });
+    });
+  </script>
+</body>
+</html>
